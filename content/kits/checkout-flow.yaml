@@ -1,0 +1,12 @@
+id: checkout-flow
+title: "Checkout flow"
+topics:
+  - payments-checkout
+  - forms
+planItems:
+  - "Does the total match on the cart, the payment page, the receipt, and the email?"
+  - "What happens with a coupon, an expired coupon, and no coupon?"
+  - "What happens if the card is declined, and then you try again?"
+  - "What happens if you press pay twice or refresh on the payment page?"
+  - "What happens to stock and reports after the order, and after a refund?"
+  - "What happens with quantity zero, one, and a very large number?"
