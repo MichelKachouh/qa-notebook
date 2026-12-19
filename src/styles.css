@@ -47,3 +47,17 @@ textarea { width: 100%; font: inherit; color: inherit; background: var(--bg); bo
 .dismiss:hover { border-color: var(--line); color: var(--ink); }
 @media (max-width: 760px) { .columns { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.plan { margin-top: 16px; }
+.plan h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.plan ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.plan-item { display: flex; align-items: center; gap: 8px; }
+.plan-item input[type='checkbox'] { width: 20px; height: 20px; accent-color: var(--accent); }
+.plan-text, .add input { flex: 1; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.plan-item.done .plan-text { text-decoration: line-through; color: var(--muted); }
+.plan-item.ruled-out .plan-text { color: var(--muted); font-style: italic; }
+button.small { font: inherit; font-size: 0.85rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+button.small:hover { border-color: var(--accent); }
+button.small[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.add label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+.row { display: flex; gap: 8px; }
