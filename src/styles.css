@@ -61,3 +61,19 @@ button.small[aria-pressed='true'] { background: var(--accent-soft); border-color
 button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 .add label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
 .row { display: flex; gap: 8px; }
+.layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: start; }
+.sessions h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.sessions ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+.session { width: 100%; text-align: left; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.session.current { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.current-actions, .backup { display: grid; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.current-actions label, .kit-menu label { font-size: 0.85rem; color: var(--muted); }
+.current-actions input, .kit-menu select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; width: 100%; }
+button.danger { color: #b3261e; }
+label.file { cursor: pointer; text-align: center; }
+label.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+label.file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.kit-menu { margin-top: 16px; }
+.kit-menu .row select { flex: 1; }
+.work { min-width: 0; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
