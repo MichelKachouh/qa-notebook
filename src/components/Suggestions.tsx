@@ -44,6 +44,7 @@ export function Suggestions({ matches, waiting, onChoose, onDismiss }: Props) {
 
   return (
     <section ref={root} className="panel suggestions" aria-label="Suggestions">
+      <div className="margin-sticky">
       <h2 ref={heading} tabIndex={-1}>Have you checked&hellip;</h2>
       {!waiting && groups.length > 0 && (
         <p className="hint">Click a suggestion to add it to your plan. Press &times; to hide the ones that do not apply.</p>
@@ -52,7 +53,9 @@ export function Suggestions({ matches, waiting, onChoose, onDismiss }: Props) {
       {!waiting && groups.length === 0 && <p className="hint">You have gone through every suggestion for now.</p>}
       {groups.map(({ group, items }) => (
         <div key={group} className="group">
-          <h3>{GROUP_LABELS[group]}</h3>
+          <h3>
+            {GROUP_LABELS[group]} <span className="count">{items.length}</span>
+          </h3>
           <ul>
             {items.map(({ suggestion, topic }) => (
               <li key={suggestion.id}>
@@ -60,7 +63,10 @@ export function Suggestions({ matches, waiting, onChoose, onDismiss }: Props) {
                     remember(event.currentTarget)
                     onChoose(suggestion)
                   }}>
-                  <span className="plus" aria-hidden="true">+</span>
+                  <svg className="query" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" focusable="false">
+                    <path d="M3 2.5h10a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 13 11.5H8.5L5 14v-2.5H3A1.5 1.5 0 0 1 1.5 10V4A1.5 1.5 0 0 1 3 2.5Z" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+                    <path d="M6.6 5.9c.1-.8.7-1.3 1.5-1.3.9 0 1.5.5 1.5 1.2 0 .9-1.1 1-1.1 1.9M8.5 9.3v.1" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                  </svg>
                   {!topic.always && <span className="tag">{topic.title}</span>}
                   {suggestion.text}
                   {suggestion.why && <span className="why">{suggestion.why}</span>}
@@ -81,6 +87,7 @@ export function Suggestions({ matches, waiting, onChoose, onDismiss }: Props) {
           </ul>
         </div>
       ))}
+      </div>
     </section>
   )
 }
