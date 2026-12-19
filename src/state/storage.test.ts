@@ -62,3 +62,14 @@ describe('storage', () => {
     expect(loadSessions(broken).sessions).toEqual([])
   })
 })
+
+describe('rescue copy of unreadable data', () => {
+  test('loadSessions hands back the unreadable text so the app can offer it as a download', () => {
+    const loaded = loadSessions(fakeStore({ [STORAGE_KEY]: '{not json' }))
+    expect(loaded.rescue).toBe('{not json')
+  })
+
+  test('there is no rescue text when everything loads fine', () => {
+    expect(loadSessions(fakeStore()).rescue).toBeUndefined()
+  })
+})
