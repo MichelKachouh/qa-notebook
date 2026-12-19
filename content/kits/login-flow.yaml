@@ -1,0 +1,13 @@
+id: login-flow
+title: "Login flow"
+topics:
+  - login
+  - forms
+  - permissions
+planItems:
+  - "What happens with a wrong password, a wrong email, and an empty form?"
+  - "What happens with spaces, capital letters, or a pasted password?"
+  - "Does logout really end the session, including after the back button?"
+  - "What happens when the session expires in the middle of a task?"
+  - "What can a logged-out user still open by typing a link?"
+  - "What does each role see after logging in?"
