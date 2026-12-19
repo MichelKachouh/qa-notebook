@@ -26,3 +26,7 @@ dist-ssr
 .superpowers/
 __pycache__/
 *.pyc
+
+# Design working files (the finished design system is kept)
+.impeccable/*
+!.impeccable/design.json

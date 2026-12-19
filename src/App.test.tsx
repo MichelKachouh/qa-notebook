@@ -148,4 +148,21 @@ describe('sessions and kits in the app', () => {
     await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
     expect(screen.getByText(/nothing in your plan yet/i)).toBeTruthy()
   })
+
+  test('each suggestion group shows how many queries it holds', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
+    await userEvent.type(screen.getByLabelText(/what did you find/i), 'login fails')
+    const heading = screen.getByRole('heading', { name: /same bug, other places/i })
+    const shown = heading.parentElement!.querySelectorAll('.pick').length
+    expect(heading.textContent).toMatch(new RegExp(`${shown}$`))
+    expect(shown).toBeGreaterThan(0)
+  })
+
+  test('a suggestion carries a query mark that is hidden from screen readers', async () => {
+    render(<App />)
+    await userEvent.type(screen.getByLabelText(/what did you find/i), 'login fails')
+    const mark = document.querySelector('.pick .query')
+    expect(mark?.getAttribute('aria-hidden')).toBe('true')
+  })
 })
