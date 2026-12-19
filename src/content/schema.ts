@@ -5,7 +5,7 @@ export const GROUPS = ['same-bug', 'one-thing-different', 'what-it-touches', 'br
 const suggestionSchema = z.object({
   id: z.string().min(1),
   group: z.enum(GROUPS),
-  text: z.string().min(1),
+  text: z.string().trim().min(1),
 })
 
 export const topicSchema = z
@@ -13,7 +13,7 @@ export const topicSchema = z
     id: z.string().min(1),
     title: z.string().min(1),
     always: z.boolean().optional(),
-    triggers: z.array(z.string().min(1)),
+    triggers: z.array(z.string().trim().min(1)),
     suggestions: z.array(suggestionSchema).min(1),
   })
   .superRefine((topic, ctx) => {

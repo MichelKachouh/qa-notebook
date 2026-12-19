@@ -57,3 +57,13 @@ describe('loadContent', () => {
     expect(topics.some((t) => t.always === true)).toBe(true)
   })
 })
+
+describe('whitespace-only text is rejected', () => {
+  test('a trigger made of spaces is rejected', () => {
+    expect(() => parseTopic(validTopic.replace('[login, sign in]', '[" "]'))).toThrow()
+  })
+
+  test('a suggestion with blank text is rejected', () => {
+    expect(() => parseTopic(validTopic.replace('What happens if the email is empty?', '" "'))).toThrow()
+  })
+})
