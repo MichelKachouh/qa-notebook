@@ -120,3 +120,5 @@ label.small { position: relative; display: block; }
 @media (max-width: 860px) { .columns { grid-template-columns: 1fr; } .suggestions { position: static; max-height: none; } .current-actions { grid-template-columns: 1fr; } }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sessions > .tabs > button.small.primary { justify-self: auto; }
+.why { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
+.sessions > .hint, .plan .hint, .suggestions .hint { margin: 0; }

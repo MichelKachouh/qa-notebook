@@ -45,6 +45,9 @@ export function Suggestions({ matches, waiting, onChoose, onDismiss }: Props) {
   return (
     <section ref={root} className="panel suggestions" aria-label="Suggestions">
       <h2 ref={heading} tabIndex={-1}>Have you checked&hellip;</h2>
+      {!waiting && groups.length > 0 && (
+        <p className="hint">Click a suggestion to add it to your plan. Press &times; to hide the ones that do not apply.</p>
+      )}
       {waiting && <p className="hint">Start typing what you found and ideas for what else to check will appear here.</p>}
       {!waiting && groups.length === 0 && <p className="hint">You have gone through every suggestion for now.</p>}
       {groups.map(({ group, items }) => (
@@ -60,6 +63,7 @@ export function Suggestions({ matches, waiting, onChoose, onDismiss }: Props) {
                   <span className="plus" aria-hidden="true">+</span>
                   {!topic.always && <span className="tag">{topic.title}</span>}
                   {suggestion.text}
+                  {suggestion.why && <span className="why">{suggestion.why}</span>}
                 </button>
                 <button
                   type="button"
