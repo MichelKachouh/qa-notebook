@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { createSession, exportSessions, importSessions, mergeImported } from './sessions'
+import { createSession, exportSessions, importSessions, mergeImported, nextTitle } from './sessions'
 
 describe('sessions', () => {
   test('createSession starts empty with a title and an id', () => {
@@ -61,5 +61,22 @@ describe('mergeImported', () => {
     const a = createSession('A')
     const merged = mergeImported([], [a, { ...a, title: 'A again' }])
     expect(new Set(merged.map((s) => s.id)).size).toBe(2)
+  })
+})
+
+describe('nextTitle', () => {
+  test('the first bug is called New bug', () => {
+    expect(nextTitle([])).toBe('New bug')
+  })
+
+  test('later bugs get a number so the list never shows two identical names', () => {
+    const one = createSession('New bug')
+    const two = createSession(nextTitle([one]))
+    expect(two.title).toBe('New bug 2')
+    expect(nextTitle([one, two])).toBe('New bug 3')
+  })
+
+  test('a number freed by renaming is not reused while taken', () => {
+    expect(nextTitle([createSession('New bug'), createSession('Checkout crash'), createSession('New bug 2')])).toBe('New bug 3')
   })
 })
