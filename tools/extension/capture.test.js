@@ -45,7 +45,6 @@ describe('capture.js', () => {
   test('running it twice does not record everything twice', () => {
     run()
     run()
-    console.error = console.error
     window.dispatchEvent(new ErrorEvent('error', { message: 'once', filename: '', lineno: 0 }))
     expect(window.__qaNotebookCapture.errors).toEqual(['once'])
   })
