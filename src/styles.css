@@ -77,3 +77,12 @@ label.file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; 
 .kit-menu .row select { flex: 1; }
 .work { min-width: 0; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+.report { margin-top: 16px; }
+.report h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.actions { flex-wrap: wrap; }
+.report label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.report textarea { font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; }
+.preview { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px; overflow-wrap: anywhere; }
+.preview h1 { font-size: 1.3rem; } .preview h2 { font-size: 1.05rem; margin: 14px 0 4px; }
+@media (max-width: 760px) { .report-grid { grid-template-columns: 1fr; } }
