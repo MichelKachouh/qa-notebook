@@ -12,6 +12,7 @@ describe('accessibility', () => {
   test('every button and form field has an accessible name', async () => {
     const user = userEvent.setup()
     const { container } = render(<App />)
+    await user.type(screen.getByLabelText(/what did you find/i), 'login fails')
     await user.click(screen.getByRole('button', { name: /^does the same bug happen on the other screens/i }))
     await user.selectOptions(screen.getByLabelText(/starter kit/i), 'login-flow')
     await user.click(screen.getByRole('button', { name: /load kit/i }))

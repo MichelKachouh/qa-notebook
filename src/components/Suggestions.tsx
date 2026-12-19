@@ -11,11 +11,12 @@ const GROUP_LABELS: Record<Group, string> = {
 
 interface Props {
   matches: TopicSuggestions[]
+  waiting: boolean
   onChoose: (suggestion: Suggestion) => void
   onDismiss: (suggestion: Suggestion) => void
 }
 
-export function Suggestions({ matches, onChoose, onDismiss }: Props) {
+export function Suggestions({ matches, waiting, onChoose, onDismiss }: Props) {
   const root = useRef<HTMLElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const focusIndex = useRef<number | null>(null)
@@ -44,7 +45,8 @@ export function Suggestions({ matches, onChoose, onDismiss }: Props) {
   return (
     <section ref={root} className="panel suggestions" aria-label="Suggestions">
       <h2 ref={heading} tabIndex={-1}>Have you checked&hellip;</h2>
-      {groups.length === 0 && <p className="hint">You have gone through every suggestion for now.</p>}
+      {waiting && <p className="hint">Start typing what you found and ideas for what else to check will appear here.</p>}
+      {!waiting && groups.length === 0 && <p className="hint">You have gone through every suggestion for now.</p>}
       {groups.map(({ group, items }) => (
         <div key={group} className="group">
           <h3>{GROUP_LABELS[group]}</h3>

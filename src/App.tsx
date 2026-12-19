@@ -11,7 +11,7 @@ import type { Kit, Suggestion } from './content/schema'
 import { suggest } from './engine/match'
 import { downloadText } from './state/download'
 import { applyKit } from './state/kits'
-import { createSession, exportSessions, importSessions, mergeImported } from './state/sessions'
+import { createSession, exportSessions, importSessions, mergeImported, nextTitle } from './state/sessions'
 import { loadSessions, saveSessions } from './state/storage'
 import type { Session } from './state/types'
 
@@ -56,7 +56,11 @@ export default function App() {
 
   const hidden = useMemo(() => new Set(current.hidden), [current.hidden])
   const forced = useMemo(() => new Set(current.topics), [current.topics])
-  const matches = useMemo(() => suggest(current.notes, topics, hidden, forced), [current.notes, hidden, forced])
+  const waiting = !current.notes.trim() && forced.size === 0
+  const matches = useMemo(
+    () => (waiting ? [] : suggest(current.notes, topics, hidden, forced)),
+    [waiting, current.notes, hidden, forced],
+  )
 
   function choose(suggestion: Suggestion) {
     update((s) => ({
@@ -71,7 +75,7 @@ export default function App() {
   }
 
   function create() {
-    const fresh = createSession('New bug')
+    const fresh = createSession(nextTitle(sessions))
     commit([fresh, ...sessions])
     setCurrentId(fresh.id)
   }
@@ -147,7 +151,7 @@ export default function App() {
         <main className="work">
           <div className="columns">
             <Notes value={current.notes} onChange={(notes) => update((s) => ({ ...s, notes }))} />
-            <Suggestions matches={matches} onChoose={choose} onDismiss={dismiss} />
+            <Suggestions matches={matches} waiting={waiting} onChoose={choose} onDismiss={dismiss} />
           </div>
           <KitMenu kits={kits} onLoad={loadKit} />
           <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
