@@ -1,0 +1,40 @@
+id: lists-pagination
+title: "Lists and pagination"
+triggers:
+  - "list"
+  - "table"
+  - "pagination"
+  - "page"
+  - "scroll"
+  - "grid"
+suggestions:
+  - id: lists-pagination-1
+    group: same-bug
+    text: "Does every list in the app behave the same way for paging and sorting?"
+  - id: lists-pagination-2
+    group: one-thing-different
+    text: "What happens with an empty list, one item, exactly one full page, and one item over?"
+  - id: lists-pagination-3
+    group: one-thing-different
+    text: "What happens on the last page, and on a page number that does not exist?"
+  - id: lists-pagination-4
+    group: one-thing-different
+    text: "What happens if two items have the same value in the sort column?"
+  - id: lists-pagination-5
+    group: what-it-touches
+    text: "Does the total count match the rows when you add them up?"
+  - id: lists-pagination-6
+    group: what-it-touches
+    text: "Does the page position survive opening an item and coming back?"
+  - id: lists-pagination-7
+    group: what-it-touches
+    text: "Do exports contain every page or only the one on screen?"
+  - id: lists-pagination-8
+    group: break-the-fix
+    text: "What happens if an item is added or deleted while you move to the next page: is anything shown twice or skipped?"
+  - id: lists-pagination-9
+    group: break-the-fix
+    text: "What happens if you change the page size while on page 3?"
+  - id: lists-pagination-10
+    group: break-the-fix
+    text: "What happens if you click next very fast several times?"
