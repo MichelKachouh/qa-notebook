@@ -1,0 +1,44 @@
+id: general-moves
+title: General bug-chasing moves
+always: true
+triggers: []
+suggestions:
+  - id: gm-same-other-places
+    group: same-bug
+    text: Does the same bug happen on the other screens or features that do something similar?
+  - id: gm-same-other-size
+    group: same-bug
+    text: What happens with one item, many items, and none at all?
+  - id: gm-same-other-path
+    group: same-bug
+    text: Can you reach the same state by a different route, such as a shortcut, a link, or the back button?
+  - id: gm-diff-data
+    group: one-thing-different
+    text: What happens if you change only the data, such as an empty value, a very long one, or special characters?
+  - id: gm-diff-role
+    group: one-thing-different
+    text: What happens for a different kind of user, such as an admin, a new user, or someone who is logged out?
+  - id: gm-diff-order
+    group: one-thing-different
+    text: What happens if you do the same steps in a different order?
+  - id: gm-diff-env
+    group: one-thing-different
+    text: Does it happen in another browser, on a phone, or on a slow connection?
+  - id: gm-touch-outputs
+    group: what-it-touches
+    text: What else shows this data afterwards, such as emails, receipts, reports, exports, or logs?
+  - id: gm-touch-totals
+    group: what-it-touches
+    text: Do the totals, counts, and statuses still add up everywhere?
+  - id: gm-touch-neighbours
+    group: what-it-touches
+    text: What other features share this code or this data, and do they still work?
+  - id: gm-break-repeat
+    group: break-the-fix
+    text: What happens if you do it twice in a row, quickly?
+  - id: gm-break-undo
+    group: break-the-fix
+    text: What happens if you undo, cancel, or go back in the middle and then continue?
+  - id: gm-break-refresh
+    group: break-the-fix
+    text: What happens if you refresh or lose the connection halfway through?
