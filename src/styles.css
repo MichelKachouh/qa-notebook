@@ -87,7 +87,7 @@ label.file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; 
 .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .report textarea { font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; }
 .preview { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px; overflow-wrap: anywhere; }
-.preview h1 { font-size: 1.3rem; } .preview h2 { font-size: 1.05rem; margin: 14px 0 4px; }
+.preview h3 { font-size: 1.3rem; margin: 10px 0; } .preview h4 { font-size: 1.05rem; margin: 14px 0 4px; }
 @media (max-width: 760px) { .report-grid { grid-template-columns: 1fr; } }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; z-index: 10; }
