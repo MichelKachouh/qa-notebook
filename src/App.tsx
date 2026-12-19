@@ -11,7 +11,7 @@ import type { Kit, Suggestion } from './content/schema'
 import { suggest } from './engine/match'
 import { downloadText } from './state/download'
 import { applyKit } from './state/kits'
-import { createSession, exportSessions, importSessions } from './state/sessions'
+import { createSession, exportSessions, importSessions, mergeImported } from './state/sessions'
 import { loadSessions, saveSessions } from './state/storage'
 import type { Session } from './state/types'
 
@@ -26,9 +26,13 @@ function hintAlreadyDismissed(): boolean {
   }
 }
 
-function initialState(): { sessions: Session[]; warning?: string } {
+function initialState(): { sessions: Session[]; warning?: string; rescue?: string } {
   const loaded = loadSessions()
-  return { sessions: loaded.sessions.length ? loaded.sessions : [createSession('New bug')], warning: loaded.warning }
+  return {
+    sessions: loaded.sessions.length ? loaded.sessions : [createSession('New bug')],
+    warning: loaded.warning,
+    rescue: loaded.rescue,
+  }
 }
 
 export default function App() {
@@ -80,9 +84,7 @@ export default function App() {
   }
 
   function importBackup(json: string) {
-    const incoming = importSessions(json)
-    const incomingIds = new Set(incoming.map((s) => s.id))
-    commit([...incoming, ...sessions.filter((s) => !incomingIds.has(s.id))])
+    commit(mergeImported(sessions, importSessions(json)))
   }
 
   function dismissHint() {
@@ -117,7 +119,20 @@ export default function App() {
           <button type="button" className="small" onClick={dismissHint}>Got it</button>
         </div>
       )}
-      {warning && <p className="warning" role="alert">{warning}</p>}
+      {warning && (
+        <div className="warning" role="alert">
+          <p>{warning}</p>
+          {initial.rescue && (
+            <button
+              type="button"
+              className="small"
+              onClick={() => downloadText('qa-notebook-unreadable-data.txt', initial.rescue ?? '', 'text/plain')}
+            >
+              Download the unreadable data
+            </button>
+          )}
+        </div>
+      )}
       <div className="layout">
         <SessionList
           sessions={sessions}
@@ -136,7 +151,7 @@ export default function App() {
           </div>
           <KitMenu kits={kits} onLoad={loadKit} />
           <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
-          <ReportEditor session={current} onChange={(report) => update((s) => ({ ...s, report }))} />
+          <ReportEditor key={current.id} session={current} onChange={(report) => update((s) => ({ ...s, report }))} />
         </main>
       </div>
     </div>

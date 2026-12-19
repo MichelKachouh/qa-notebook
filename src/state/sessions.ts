@@ -29,6 +29,20 @@ export function parseSessionsFile(json: string): Session[] {
   return fileSchema.parse(JSON.parse(json)).sessions
 }
 
+export function mergeImported(local: Session[], incoming: Session[]): Session[] {
+  const used = new Set(local.map((s) => s.id))
+  const added = incoming.map((s) => {
+    if (!used.has(s.id)) {
+      used.add(s.id)
+      return s
+    }
+    const copy = { ...s, id: crypto.randomUUID(), title: `${s.title} (imported)` }
+    used.add(copy.id)
+    return copy
+  })
+  return [...added, ...local]
+}
+
 export function importSessions(json: string): Session[] {
   try {
     return parseSessionsFile(json)

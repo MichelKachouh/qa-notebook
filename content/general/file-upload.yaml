@@ -4,8 +4,6 @@ triggers:
   - "upload"
   - "attachment"
   - "file"
-  - "image"
-  - "import"
 suggestions:
   - id: file-upload-1
     group: same-bug

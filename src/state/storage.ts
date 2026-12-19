@@ -13,7 +13,7 @@ function browserStore(): KeyValueStore {
   return globalThis.localStorage
 }
 
-export function loadSessions(store: KeyValueStore = browserStore()): { sessions: Session[]; warning?: string } {
+export function loadSessions(store: KeyValueStore = browserStore()): { sessions: Session[]; warning?: string; rescue?: string } {
   let raw: string | null
   try {
     raw = store.getItem(STORAGE_KEY)
@@ -29,7 +29,11 @@ export function loadSessions(store: KeyValueStore = browserStore()): { sessions:
     } catch {
       // A full or blocked store cannot keep a backup either.
     }
-    return { sessions: [], warning: 'Your saved notes could not be read, so you are starting clean. A copy of the old data was kept in your browser.' }
+    return {
+      sessions: [],
+      warning: 'Your saved notes could not be read, so you are starting clean. You can download the unreadable data below before it is replaced.',
+      rescue: raw,
+    }
   }
 }
 

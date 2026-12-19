@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { createSession, exportSessions, importSessions } from './sessions'
+import { createSession, exportSessions, importSessions, mergeImported } from './sessions'
 
 describe('sessions', () => {
   test('createSession starts empty with a title and an id', () => {
@@ -35,5 +35,31 @@ describe('sessions', () => {
     const s = createSession('A')
     const json = JSON.stringify({ version: 1, sessions: [{ ...s, evil: 'x' }] })
     expect('evil' in importSessions(json)[0]).toBe(false)
+  })
+})
+
+describe('mergeImported', () => {
+  test('keeps local sessions and adds incoming ones', () => {
+    const local = [createSession('Local')]
+    const incoming = [createSession('Incoming')]
+    const merged = mergeImported(local, incoming)
+    expect(merged.map((s) => s.title).sort()).toEqual(['Incoming', 'Local'])
+  })
+
+  test('never overwrites a local session that has the same id', () => {
+    const local = { ...createSession('Newer local edits'), notes: 'my new notes' }
+    const older = { ...local, title: 'Old backup', notes: 'old notes' }
+    const merged = mergeImported([local], [older])
+    expect(merged).toHaveLength(2)
+    expect(merged.find((s) => s.id === local.id)?.notes).toBe('my new notes')
+    const copy = merged.find((s) => s.id !== local.id)!
+    expect(copy.notes).toBe('old notes')
+    expect(copy.title).toMatch(/imported/i)
+  })
+
+  test('gives unique ids to duplicate ids inside one backup file', () => {
+    const a = createSession('A')
+    const merged = mergeImported([], [a, { ...a, title: 'A again' }])
+    expect(new Set(merged.map((s) => s.id)).size).toBe(2)
   })
 })
