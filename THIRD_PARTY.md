@@ -2,6 +2,8 @@
 
 QA Notebook ships with the open-source packages below (production dependencies only, including their own dependencies). All are under permissive licences that allow use, copying and redistribution when the licence text is kept. Each package carries its own licence file inside its npm tarball.
 
+The downloadable tools in `tools/` (templates, test data generator, browser extension) use no third-party packages and bundle no third-party text or data. The word lists and templates are original.
+
 Checked on 2026-12-19 with `npm ls --omit=dev --all` and `npm audit` (0 known vulnerabilities).
 
 ## MIT (87 packages)
