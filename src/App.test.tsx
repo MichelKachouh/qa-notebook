@@ -75,4 +75,28 @@ describe('sessions and kits in the app', () => {
     expect((screen.getByLabelText(/what did you find/i) as HTMLTextAreaElement).value).toBe('')
     expect(screen.getAllByRole('button', { name: /new bug/i }).length).toBeGreaterThanOrEqual(2)
   })
+
+  test('the replace-my-edits prompt does not follow you to another bug', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.type(screen.getByLabelText(/what did you find/i), 'bug one')
+    await user.click(screen.getByRole('button', { name: /build from notes/i }))
+    await user.click(screen.getByRole('button', { name: /build from notes/i }))
+    expect(screen.getByRole('button', { name: /yes, replace my edits/i })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: /^\+ new bug/i }))
+    expect(screen.queryByRole('button', { name: /yes, replace my edits/i })).toBeNull()
+  })
+
+  test('choosing a suggestion keeps keyboard focus inside the suggestions', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: /^does the same bug happen on the other screens/i }))
+    expect(document.activeElement?.closest('[aria-label="Suggestions"]')).toBeTruthy()
+  })
+
+  test('unreadable saved data can be downloaded from the warning', () => {
+    localStorage.setItem(STORAGE_KEY, '{broken')
+    render(<App />)
+    expect(screen.getByRole('button', { name: /download the unreadable data/i })).toBeTruthy()
+  })
 })
