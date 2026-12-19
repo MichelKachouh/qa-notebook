@@ -20,7 +20,7 @@ suggestions:
     text: "What happens if you send the same request twice, quickly?"
 ```
 
-3. Write suggestions as **questions** ("What happens if...?"), and give each topic at least eight across at least three groups.
+3. Write suggestions as **questions** ("What happens if...?"). Aim for eight or more per topic across at least three groups, as the built-in topics do. Pick trigger words that are specific: a bare word like "page" or "order" brings the topic up for unrelated bugs.
 4. Run `npm install`, then `npm run validate` and `npm test`. They tell you which file and line is wrong.
 5. Open a pull request.
 
