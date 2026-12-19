@@ -12,36 +12,48 @@ suggestions:
   - id: pos-1
     group: same-bug
     text: "Does the same problem happen when you split by item, by seat, and into equal parts?"
+    why: "Each way of splitting a bill runs different code."
   - id: pos-2
     group: same-bug
     text: "Does it also happen at the bar, at a table, and on takeaway orders?"
+    why: "Order types often use different rules for discounts and tax."
   - id: pos-3
     group: one-thing-different
     text: "What happens with a percentage discount, a fixed discount, and a free item?"
+    why: "Each discount type is calculated differently."
   - id: pos-4
     group: one-thing-different
     text: "What happens if an item is voided or comped after it was sent to the kitchen?"
+    why: "Changes after the kitchen has the order are easy to get wrong."
   - id: pos-5
     group: one-thing-different
     text: "What happens with a modifier or an extra on an item that is split?"
+    why: "Modifiers are often lost or counted twice when a bill is split."
   - id: pos-6
     group: what-it-touches
     text: "Do the screen total, the printed receipt, and the end-of-day report show the same amount?"
+    why: "Screen, receipt and report must always show the same amount."
   - id: pos-7
     group: what-it-touches
     text: "Do tax and service charge come out right after the change?"
+    why: "Tax and service charge are recalculated after every change."
   - id: pos-8
     group: what-it-touches
     text: "Does the kitchen ticket update when the order changes?"
+    why: "A stale kitchen ticket means the wrong food is made."
   - id: pos-9
     group: what-it-touches
     text: "Does the stock count go down correctly?"
+    why: "Stock errors are silent until the count is wrong."
   - id: pos-10
     group: break-the-fix
     text: "What happens if the printer or the network is down while you pay?"
+    why: "Payment during an outage can be lost or taken twice."
   - id: pos-11
     group: break-the-fix
     text: "What happens if two staff members edit the same table at once?"
+    why: "Two people editing the same table can overwrite each other."
   - id: pos-12
     group: break-the-fix
     text: "What happens if you reopen a paid bill and change it?"
+    why: "Reopening a paid bill can break totals and reports."

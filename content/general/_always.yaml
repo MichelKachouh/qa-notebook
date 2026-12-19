@@ -6,39 +6,52 @@ suggestions:
   - id: gm-same-other-places
     group: same-bug
     text: Does the same bug happen on the other screens or features that do something similar?
+    why: "The same mistake is often copied into every place that does the same job."
   - id: gm-same-other-size
     group: same-bug
     text: What happens with one item, many items, and none at all?
+    why: "Code that works for a normal amount often breaks at zero, one or a huge amount."
   - id: gm-same-other-path
     group: same-bug
     text: Can you reach the same state by a different route, such as a shortcut, a link, or the back button?
+    why: "A bug found through one route is often hiding behind several others."
   - id: gm-diff-data
     group: one-thing-different
     text: What happens if you change only the data, such as an empty value, a very long one, or special characters?
+    why: "Unusual values are where most input bugs hide."
   - id: gm-diff-role
     group: one-thing-different
     text: What happens for a different kind of user, such as an admin, a new user, or someone who is logged out?
+    why: "Different users see different rules, so the bug may only be yours."
   - id: gm-diff-order
     group: one-thing-different
     text: What happens if you do the same steps in a different order?
+    why: "Hidden assumptions about order are a classic source of bugs."
   - id: gm-diff-env
     group: one-thing-different
     text: Does it happen in another browser, on a phone, or on a slow connection?
+    why: "A bug that only happens in one browser or device is a different bug to report."
   - id: gm-touch-outputs
     group: what-it-touches
     text: What else shows this data afterwards, such as emails, receipts, reports, exports, or logs?
+    why: "Data you fix on one screen can still be wrong in what it feeds."
   - id: gm-touch-totals
     group: what-it-touches
     text: Do the totals, counts, and statuses still add up everywhere?
+    why: "Numbers that stop adding up are the fastest way to spot a hidden bug."
   - id: gm-touch-neighbours
     group: what-it-touches
     text: What other features share this code or this data, and do they still work?
+    why: "Shared code means one bug can break features nobody looked at."
   - id: gm-break-repeat
     group: break-the-fix
     text: What happens if you do it twice in a row, quickly?
+    why: "Fast repeats expose double submissions and missing locks."
   - id: gm-break-undo
     group: break-the-fix
     text: What happens if you undo, cancel, or go back in the middle and then continue?
+    why: "Half-finished actions leave data in states nobody planned for."
   - id: gm-break-refresh
     group: break-the-fix
     text: What happens if you refresh or lose the connection halfway through?
+    why: "A refresh or lost connection shows whether the app recovers cleanly."

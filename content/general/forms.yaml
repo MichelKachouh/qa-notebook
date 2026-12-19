@@ -11,30 +11,40 @@ suggestions:
   - id: forms-1
     group: same-bug
     text: "Does the same rule exist on every form that asks for this kind of value?"
+    why: "The same field is often validated differently on different forms."
   - id: forms-2
     group: one-thing-different
     text: "What happens with empty, spaces only, very long, and emoji or accented input?"
+    why: "Empty, blank and unusual input is the quickest way to find a validation gap."
   - id: forms-3
     group: one-thing-different
     text: "What happens at the exact minimum and maximum length or value?"
+    why: "Limits are the classic place for off-by-one bugs."
   - id: forms-4
     group: one-thing-different
     text: "What happens if you paste text with line breaks or tabs?"
+    why: "Pasted text carries characters that people never type by hand."
   - id: forms-5
     group: what-it-touches
     text: "Where does the saved value show up later, and does it look the same there?"
+    why: "A value that looks right on the form can be wrong where it is shown later."
   - id: forms-6
     group: what-it-touches
     text: "Is the data stored the way you typed it, or changed, for example trimmed or cut short?"
+    why: "Silent trimming or cutting changes what the user thought they saved."
   - id: forms-7
     group: what-it-touches
     text: "Does the confirmation message match what was really saved?"
+    why: "A success message that does not match what was saved misleads users."
   - id: forms-8
     group: break-the-fix
     text: "What happens if you press submit twice, quickly?"
+    why: "Double submits create duplicates."
   - id: forms-9
     group: break-the-fix
     text: "What happens if you go back after submitting and submit again?"
+    why: "Going back and resubmitting can repeat the action."
   - id: forms-10
     group: break-the-fix
     text: "What happens if the connection drops right as you submit?"
+    why: "A dropped connection at submit shows whether data is lost or doubled."

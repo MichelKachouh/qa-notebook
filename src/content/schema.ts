@@ -6,6 +6,7 @@ const suggestionSchema = z.object({
   id: z.string().min(1),
   group: z.enum(GROUPS),
   text: z.string().trim().min(1),
+  why: z.string().trim().min(1).optional(),
 })
 
 export const topicSchema = z

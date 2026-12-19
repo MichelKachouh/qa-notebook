@@ -8,30 +8,40 @@ suggestions:
   - id: file-upload-1
     group: same-bug
     text: "Does every place that accepts files apply the same rules?"
+    why: "Upload rules copied into several places drift apart over time."
   - id: file-upload-2
     group: one-thing-different
     text: "What happens with an empty file, a huge file, and a file exactly at the size limit?"
+    why: "Size limits are where upload bugs concentrate."
   - id: file-upload-3
     group: one-thing-different
     text: "What happens with the wrong type, or a wrong extension, such as an image renamed to .pdf?"
+    why: "Checking only the file name lets the wrong content through."
   - id: file-upload-4
     group: one-thing-different
     text: "What happens with odd names: very long, with spaces or accents, or the same name twice?"
+    why: "Odd names break storage paths, downloads and display."
   - id: file-upload-5
     group: what-it-touches
     text: "Where does the file show up afterwards, and do the preview, download, and size match the original?"
+    why: "A file that changes on the way in or out is a silent bug."
   - id: file-upload-6
     group: what-it-touches
     text: "What happens to the file when the item it belongs to is deleted?"
+    why: "Orphaned files waste space and can leak data."
   - id: file-upload-7
     group: what-it-touches
     text: "Can someone who should not see the file open it with the direct link?"
+    why: "A direct link can bypass the permissions the screens enforce."
   - id: file-upload-8
     group: break-the-fix
     text: "What happens if you cancel in the middle of an upload?"
+    why: "Cancelled uploads often leave half a file behind."
   - id: file-upload-9
     group: break-the-fix
     text: "What happens if the connection drops at 90 percent?"
+    why: "Late failures are where retries and partial files go wrong."
   - id: file-upload-10
     group: break-the-fix
     text: "What happens if you upload several files and one of them fails?"
+    why: "Partial success is often reported as complete success or complete failure."
