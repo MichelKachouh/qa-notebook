@@ -38,7 +38,7 @@ describe('SessionList', () => {
 
   test('renames the current session', async () => {
     const props = setup()
-    const field = screen.getByLabelText(/name of this bug/i)
+    const field = screen.getByLabelText(/rename this bug/i)
     await userEvent.type(field, '!')
     expect(props.onRename).toHaveBeenLastCalledWith(a.id, 'Bug A!')
   })

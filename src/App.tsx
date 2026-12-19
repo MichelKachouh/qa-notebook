@@ -150,11 +150,13 @@ export default function App() {
         />
         <main className="work">
           <div className="columns">
-            <Notes value={current.notes} onChange={(notes) => update((s) => ({ ...s, notes }))} />
+            <div className="stack">
+              <Notes value={current.notes} onChange={(notes) => update((s) => ({ ...s, notes }))} />
+              <KitMenu kits={kits} onLoad={loadKit} />
+              <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
+            </div>
             <Suggestions matches={matches} waiting={waiting} onChoose={choose} onDismiss={dismiss} />
           </div>
-          <KitMenu kits={kits} onLoad={loadKit} />
-          <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
           <ReportEditor key={current.id} session={current} onChange={(report) => update((s) => ({ ...s, report }))} />
         </main>
       </div>

@@ -32,7 +32,18 @@ export function SessionList({ sessions, currentId, onSelect, onCreate, onRename,
 
   return (
     <aside className="panel sessions" aria-label="My bugs">
-      <h2>My bugs</h2>
+      <div className="sessions-head">
+        <h2>My bugs</h2>
+        <div className="backup">
+          <button type="button" className="small" onClick={onExport}>Export backup</button>
+          <label className="small file">
+            Import backup
+            <input type="file" accept="application/json,.json" onChange={pickFile} />
+          </label>
+        </div>
+      </div>
+      {error && <p className="warning" role="alert">{error}</p>}
+      <div className="tabs">
       <ul>
         {sessions.map((s) => (
           <li key={s.id}>
@@ -51,9 +62,10 @@ export function SessionList({ sessions, currentId, onSelect, onCreate, onRename,
         ))}
       </ul>
       <button type="button" className="small primary" onClick={onCreate}>+ New bug</button>
+      </div>
 
       <div className="current-actions">
-        <label htmlFor="bug-name">Name of this bug</label>
+        <label htmlFor="bug-name">Rename this bug</label>
         <input id="bug-name" type="text" value={current.title} onChange={(event) => onRename(current.id, event.target.value)} />
         {confirming ? (
           <div className="row">
@@ -65,15 +77,6 @@ export function SessionList({ sessions, currentId, onSelect, onCreate, onRename,
         ) : (
           <button type="button" className="small" onClick={() => setConfirming(true)}>Delete this bug</button>
         )}
-      </div>
-
-      <div className="backup">
-        <button type="button" className="small" onClick={onExport}>Export backup</button>
-        <label className="small file">
-          Import backup
-          <input type="file" accept="application/json,.json" onChange={pickFile} />
-        </label>
-        {error && <p className="warning" role="alert">{error}</p>}
       </div>
     </aside>
   )

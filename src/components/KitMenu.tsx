@@ -11,7 +11,7 @@ export function KitMenu({ kits, onLoad }: Props) {
   const kit = kits.find((k) => k.id === chosen)
   return (
     <div className="kit-menu">
-      <label htmlFor="kit">Starter kit</label>
+      <label htmlFor="kit">Starter kit <span className="optional">(optional: fills your plan with a ready-made checklist)</span></label>
       <div className="row">
         <select id="kit" value={chosen} onChange={(event) => setChosen(event.target.value)}>
           <option value="">Choose a kit&hellip;</option>
