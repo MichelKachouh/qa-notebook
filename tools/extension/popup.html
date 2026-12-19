@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bug Capture</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Bug Capture</h1>
+    <ol class="steps">
+      <li>Press <strong>Start capturing</strong>, then close this window.</li>
+      <li>Reproduce the bug on the page.</li>
+      <li>Open this window again and press <strong>Copy report</strong>.</li>
+    </ol>
+    <div class="row">
+      <button id="start" type="button">Start capturing</button>
+      <button id="copy" type="button" class="primary">Copy report</button>
+    </div>
+    <label class="check"><input id="keep" type="checkbox" /> Keep the part of the address after the ? and # (it may contain secrets)</label>
+    <p id="status" role="status">Only errors that happen after you start capturing can be seen.</p>
+    <p class="fine">Nothing is sent anywhere. It works only on the tab you open it on.</p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
