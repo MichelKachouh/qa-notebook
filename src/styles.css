@@ -58,8 +58,8 @@ textarea { width: 100%; font: inherit; color: inherit; background: var(--bg); bo
 .plan-text, .add input { flex: 1; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
 .plan-item.done .plan-text { text-decoration: line-through; color: var(--muted); }
 .plan-item.ruled-out .plan-text { color: var(--muted); font-style: italic; }
-button.small { font: inherit; font-size: 0.85rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
-button.small:hover { border-color: var(--accent); }
+button.small, label.small { font: inherit; font-size: 0.85rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+button.small:hover, label.small:hover { border-color: var(--accent); }
 button.small[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .add label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
@@ -96,3 +96,5 @@ label.file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; 
 .hint-banner p { margin: 0; }
 .theme { white-space: nowrap; }
 @media (max-width: 760px) { .top { flex-direction: column; } .hint-banner { flex-direction: column; align-items: stretch; } button.small, .pick, .dismiss, .session { min-height: 44px; } }
+.hint-banner button { white-space: nowrap; }
+label.small { position: relative; display: block; }
