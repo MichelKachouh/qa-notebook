@@ -25,4 +25,5 @@ jobs:
       - run: npm test
       - run: npm run validate
       - run: python3 -m unittest discover -s tools/testdata
+      - run: python3 -m unittest discover -s scripts
       - run: npm run build

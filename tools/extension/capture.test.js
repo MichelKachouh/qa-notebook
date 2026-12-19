@@ -1,3 +1,5 @@
+// The test loads the script text and runs it like a page would; eval is the simplest way and this file is test-only.
+/* oxlint-disable no-eval */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
