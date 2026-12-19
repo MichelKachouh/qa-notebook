@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import { suggest } from '../engine/match'
 import { loadContent } from './load'
 
 const { topics } = loadContent()
@@ -25,5 +26,30 @@ describe('seed content', () => {
 
   test('every suggestion is phrased as a question', () => {
     for (const t of topics) for (const s of t.suggestions) expect(s.text.trim().endsWith('?')).toBe(true)
+  })
+})
+
+describe('suggestions stay on topic', () => {
+  const topicsFor = (notes: string) => suggest(notes, topics, new Set()).map((r) => r.topic.id)
+
+  test('a Tab key problem on a form does not bring up the POS topic', () => {
+    const ids = topicsFor('Tab key skips the Name field')
+    expect(ids).toContain('forms')
+    expect(ids).not.toContain('pos')
+  })
+
+  test('a blank page after saving does not bring up lists and pagination', () => {
+    expect(topicsFor('The page is blank after save')).not.toContain('lists-pagination')
+  })
+
+  test('a wrong sort order does not bring up payments or pagination', () => {
+    const ids = topicsFor('Sort order is wrong on the list')
+    expect(ids).toContain('search')
+    expect(ids).not.toContain('payments-checkout')
+    expect(ids).not.toContain('lists-pagination')
+  })
+
+  test('real pagination problems still find the pagination topic', () => {
+    expect(topicsFor('The next page repeats the last row, pagination is off')).toContain('lists-pagination')
   })
 })

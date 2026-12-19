@@ -4,10 +4,9 @@ triggers:
   - "notification"
   - "email"
   - "notify"
-  - "alert"
   - "reminder"
-  - "message"
   - "sms"
+  - "push notification"
 suggestions:
   - id: notifications-1
     group: same-bug

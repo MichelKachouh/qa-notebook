@@ -1,12 +1,13 @@
 id: lists-pagination
 title: "Lists and pagination"
 triggers:
-  - "list"
-  - "table"
   - "pagination"
-  - "page"
-  - "scroll"
-  - "grid"
+  - "paginated"
+  - "next page"
+  - "previous page"
+  - "page size"
+  - "infinite scroll"
+  - "list view"
 suggestions:
   - id: lists-pagination-1
     group: same-bug

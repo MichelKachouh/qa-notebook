@@ -2,13 +2,12 @@ id: pos
 title: "Restaurant POS (example domain topic)"
 triggers:
   - "pos"
+  - "point of sale"
   - "split bill"
   - "receipt"
-  - "tab"
   - "void"
-  - "comp"
+  - "comped"
   - "kitchen"
-  - "table"
 suggestions:
   - id: pos-1
     group: same-bug

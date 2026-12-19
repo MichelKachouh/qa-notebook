@@ -5,7 +5,6 @@ triggers:
   - "filter"
   - "sort"
   - "query"
-  - "results"
 suggestions:
   - id: search-1
     group: same-bug

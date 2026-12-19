@@ -4,11 +4,11 @@ triggers:
   - "payment"
   - "checkout"
   - "cart"
-  - "order"
-  - "pay"
   - "refund"
   - "coupon"
   - "discount"
+  - "place order"
+  - "card declined"
 suggestions:
   - id: payments-checkout-1
     group: same-bug
