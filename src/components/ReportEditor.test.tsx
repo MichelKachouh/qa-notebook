@@ -14,6 +14,22 @@ function Harness({ initial }: { initial: Session }) {
 const withNotes = (): Session => ({ ...createSession('Double discount'), notes: 'Discount applied twice' })
 const editor = () => screen.getByLabelText(/bug report draft/i) as HTMLTextAreaElement
 
+describe('ReportEditor starts filled in', () => {
+  test('before you touch anything the draft already follows your notes', () => {
+    render(<Harness initial={withNotes()} />)
+    expect(editor().value).toContain('# Double discount')
+    expect(editor().value).toContain('Discount applied twice')
+  })
+
+  test('typing in the draft keeps your edit and stops following the notes', async () => {
+    const user = userEvent.setup()
+    render(<Harness initial={withNotes()} />)
+    await user.type(editor(), ' extra')
+    expect(editor().value.endsWith(' extra')).toBe(true)
+    expect(editor().value).toContain('# Double discount')
+  })
+})
+
 describe('ReportEditor', () => {
   test('Build from notes fills the editor with the built report', async () => {
     render(<Harness initial={withNotes()} />)
