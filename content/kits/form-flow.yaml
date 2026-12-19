@@ -1,0 +1,12 @@
+id: form-flow
+title: "Form flow"
+topics:
+  - forms
+  - lists-pagination
+planItems:
+  - "What happens with empty, spaces only, very long, and special-character input?"
+  - "What happens at the exact minimum and maximum values?"
+  - "Does the saved data look the same everywhere it is shown later?"
+  - "What happens if you submit twice or go back and submit again?"
+  - "What happens if the connection drops as you submit?"
+  - "Does the new item appear correctly in the list, on the right page?"
