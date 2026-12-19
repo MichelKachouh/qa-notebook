@@ -53,3 +53,15 @@ describe('suggestions stay on topic', () => {
     expect(topicsFor('The next page repeats the last row, pagination is off')).toContain('lists-pagination')
   })
 })
+
+describe('every suggestion explains why it matters', () => {
+  test('each built-in suggestion has a short why line', () => {
+    const missing = topics.flatMap((t) => t.suggestions.filter((s) => !s.why?.trim()).map((s) => s.id))
+    expect(missing).toEqual([])
+  })
+
+  test('why lines stay short enough to read at a glance', () => {
+    const long = topics.flatMap((t) => t.suggestions.filter((s) => (s.why ?? '').length > 140).map((s) => s.id))
+    expect(long).toEqual([])
+  })
+})

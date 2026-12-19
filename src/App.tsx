@@ -11,7 +11,7 @@ import type { Kit, Suggestion } from './content/schema'
 import { suggest } from './engine/match'
 import { downloadText } from './state/download'
 import { applyKit } from './state/kits'
-import { createSession, exportSessions, importSessions, mergeImported } from './state/sessions'
+import { createExample, createSession, exportSessions, importSessions, mergeImported, nextTitle } from './state/sessions'
 import { loadSessions, saveSessions } from './state/storage'
 import type { Session } from './state/types'
 
@@ -29,7 +29,7 @@ function hintAlreadyDismissed(): boolean {
 function initialState(): { sessions: Session[]; warning?: string; rescue?: string } {
   const loaded = loadSessions()
   return {
-    sessions: loaded.sessions.length ? loaded.sessions : [createSession('New bug')],
+    sessions: loaded.sessions.length ? loaded.sessions : [createExample()],
     warning: loaded.warning,
     rescue: loaded.rescue,
   }
@@ -56,7 +56,11 @@ export default function App() {
 
   const hidden = useMemo(() => new Set(current.hidden), [current.hidden])
   const forced = useMemo(() => new Set(current.topics), [current.topics])
-  const matches = useMemo(() => suggest(current.notes, topics, hidden, forced), [current.notes, hidden, forced])
+  const waiting = !current.notes.trim() && forced.size === 0
+  const matches = useMemo(
+    () => (waiting ? [] : suggest(current.notes, topics, hidden, forced)),
+    [waiting, current.notes, hidden, forced],
+  )
 
   function choose(suggestion: Suggestion) {
     update((s) => ({
@@ -71,7 +75,7 @@ export default function App() {
   }
 
   function create() {
-    const fresh = createSession('New bug')
+    const fresh = createSession(nextTitle(sessions))
     commit([fresh, ...sessions])
     setCurrentId(fresh.id)
   }
@@ -113,8 +117,8 @@ export default function App() {
       {!hintGone && (
         <div className="hint-banner">
           <p>
-            <strong>First time here?</strong> Type what you found in your own words. Pick the suggestions that matter and
-            they become your plan. Then turn it all into a bug report.
+            <strong>First time here?</strong> This is an example so you can see how it works: ideas appear on the right, the ones
+            you pick become your plan, and the report writes itself. Press + New bug when you are ready.
           </p>
           <button type="button" className="small" onClick={dismissHint}>Got it</button>
         </div>
@@ -146,11 +150,13 @@ export default function App() {
         />
         <main className="work">
           <div className="columns">
-            <Notes value={current.notes} onChange={(notes) => update((s) => ({ ...s, notes }))} />
-            <Suggestions matches={matches} onChoose={choose} onDismiss={dismiss} />
+            <div className="stack">
+              <Notes value={current.notes} onChange={(notes) => update((s) => ({ ...s, notes }))} />
+              <KitMenu kits={kits} onLoad={loadKit} />
+              <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
+            </div>
+            <Suggestions matches={matches} waiting={waiting} onChoose={choose} onDismiss={dismiss} />
           </div>
-          <KitMenu kits={kits} onLoad={loadKit} />
-          <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
           <ReportEditor key={current.id} session={current} onChange={(report) => update((s) => ({ ...s, report }))} />
         </main>
       </div>

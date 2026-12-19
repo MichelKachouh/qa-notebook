@@ -12,6 +12,8 @@ interface Props {
 export function ReportEditor({ session, onChange }: Props) {
   const [confirming, setConfirming] = useState(false)
   const [status, setStatus] = useState('')
+  // Until you edit it, the draft simply follows your notes and plan.
+  const draft = session.report || buildReport(session)
 
   function build() {
     if (session.report.trim() && !confirming) {
@@ -43,17 +45,18 @@ export function ReportEditor({ session, onChange }: Props) {
         ) : (
           <button type="button" className="small primary" onClick={build}>Build from notes</button>
         )}
-        <button type="button" className="small" onClick={() => copy(session.report, 'Markdown')}>Copy as Markdown</button>
-        <button type="button" className="small" onClick={() => copy(toPlainText(session.report), 'plain text')}>Copy as plain text</button>
+        <button type="button" className="small" onClick={() => copy(draft, 'Markdown')}>Copy as Markdown</button>
+        <button type="button" className="small" onClick={() => copy(toPlainText(draft), 'plain text')}>Copy as plain text</button>
       </div>
       <p className="hint" role="status">{status || 'Edit the draft freely. The preview updates as you type.'}</p>
       <div className="report-grid">
         <div>
           <label htmlFor="report">Bug report draft</label>
-          <textarea id="report" rows={16} value={session.report} onChange={(event) => onChange(event.target.value)} />
+          <textarea id="report" rows={16} value={draft} onChange={(event) => onChange(event.target.value)} />
         </div>
         <div className="preview" aria-label="Preview">
-          <Markdown>{session.report}</Markdown>
+          {/* The page already has its own h1, so report headings sit one level lower. */}
+          <Markdown components={{ h1: 'h3', h2: 'h4' }}>{draft}</Markdown>
         </div>
       </div>
     </section>

@@ -87,7 +87,7 @@ label.file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; 
 .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .report textarea { font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; }
 .preview { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px; overflow-wrap: anywhere; }
-.preview h1 { font-size: 1.3rem; } .preview h2 { font-size: 1.05rem; margin: 14px 0 4px; }
+.preview h3 { font-size: 1.3rem; margin: 10px 0; } .preview h4 { font-size: 1.05rem; margin: 14px 0 4px; }
 @media (max-width: 760px) { .report-grid { grid-template-columns: 1fr; } }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; z-index: 10; }
@@ -98,3 +98,27 @@ label.file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; 
 @media (max-width: 760px) { .top { flex-direction: column; } .hint-banner { flex-direction: column; align-items: stretch; } button.small, .pick, .dismiss, .session { min-height: 44px; } }
 .hint-banner button { white-space: nowrap; }
 label.small { position: relative; display: block; }
+
+/* Layout v2: one calm flow. Bugs on top, notes and plan on the left, ideas on the right, report below. */
+.layout { grid-template-columns: 1fr; }
+.work { display: grid; gap: 16px; }
+.columns { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.stack { display: grid; gap: 16px; min-width: 0; }
+.plan, .report, .kit-menu { margin-top: 0; }
+.suggestions { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+.sessions { display: grid; gap: 10px; }
+.sessions-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sessions-head h2 { margin: 0; }
+.sessions ul { display: flex; flex-wrap: wrap; margin: 0; }
+.session { width: auto; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sessions > button.small.primary { justify-self: start; }
+.current-actions { grid-template-columns: auto 1fr auto; align-items: center; margin-top: 0; padding-top: 10px; }
+.current-actions .row { display: flex; }
+.backup { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; }
+.optional { color: var(--muted); font-weight: 400; }
+.notes textarea { min-height: 180px; }
+@media (max-width: 860px) { .columns { grid-template-columns: 1fr; } .suggestions { position: static; max-height: none; } .current-actions { grid-template-columns: 1fr; } }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sessions > .tabs > button.small.primary { justify-self: auto; }
+.why { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
+.sessions > .hint, .plan .hint, .suggestions .hint { margin: 0; }

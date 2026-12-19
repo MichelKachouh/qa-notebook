@@ -10,30 +10,40 @@ suggestions:
   - id: permissions-1
     group: same-bug
     text: "Does the same rule apply on every screen and button that does the same action?"
+    why: "The same rule is often missing from one of several buttons."
   - id: permissions-2
     group: one-thing-different
     text: "What happens for each role: viewer, editor, admin, and a user with no role?"
+    why: "Each role has its own limits, and each is a test case."
   - id: permissions-3
     group: one-thing-different
     text: "What happens if a user has two roles that disagree?"
+    why: "Conflicting roles often grant more access than intended."
   - id: permissions-4
     group: one-thing-different
     text: "What does a user see if they open a link to something they may not access?"
+    why: "A clear refusal is better than a crash or a blank page."
   - id: permissions-5
     group: what-it-touches
     text: "Does the server refuse the action too, or only the hidden button?"
+    why: "Hiding a button is not security if the server still accepts the action."
   - id: permissions-6
     group: what-it-touches
     text: "Do exports, reports, and search results respect the same limits?"
+    why: "Exports and search can leak what the screens hide."
   - id: permissions-7
     group: what-it-touches
     text: "Is the action written to a log with the right user name?"
+    why: "An audit log with the wrong user is worse than none."
   - id: permissions-8
     group: break-the-fix
     text: "What happens if a role is removed while the user is logged in?"
+    why: "Removed rights should stop working without a new login."
   - id: permissions-9
     group: break-the-fix
     text: "What happens if you edit the link or the id in the address bar?"
+    why: "Changing an id in the address is the easiest way to see other data."
   - id: permissions-10
     group: break-the-fix
     text: "After a role change, does an old session keep the old rights?"
+    why: "Old sessions often keep rights that were already removed."

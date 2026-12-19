@@ -37,7 +37,7 @@ describe('Plan accessibility', () => {
 describe('Plan', () => {
   test('shows an empty message when there are no items', () => {
     render(<Harness initial={[]} />)
-    expect(screen.getByText(/pick suggestions to build your plan/i)).toBeTruthy()
+    expect(screen.getByText(/nothing in your plan yet/i)).toBeTruthy()
   })
 
   test('ticking an item marks it done', async () => {
@@ -80,6 +80,6 @@ describe('Plan', () => {
   test('a blank new check is ignored', async () => {
     render(<Harness initial={[]} />)
     await userEvent.type(screen.getByLabelText(/add your own check/i), '   {Enter}')
-    expect(screen.getByText(/pick suggestions to build your plan/i)).toBeTruthy()
+    expect(screen.getByText(/nothing in your plan yet/i)).toBeTruthy()
   })
 })

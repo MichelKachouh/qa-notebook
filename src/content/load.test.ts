@@ -67,3 +67,14 @@ describe('whitespace-only text is rejected', () => {
     expect(() => parseTopic(validTopic.replace('What happens if the email is empty?', '" "'))).toThrow()
   })
 })
+
+describe('why lines', () => {
+  test('a suggestion may carry a why line', () => {
+    const topic = parseTopic(validTopic.replace('What happens if the email is empty?', 'What happens if the email is empty?\n    why: Empty values are the most common way forms break.'))
+    expect(topic.suggestions[0].why).toMatch(/most common/)
+  })
+
+  test('a blank why line is rejected', () => {
+    expect(() => parseTopic(validTopic.replace('What happens if the email is empty?', 'What happens if the email is empty?\n    why: " "'))).toThrow()
+  })
+})
