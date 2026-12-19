@@ -1,0 +1,43 @@
+id: login
+title: "Login and sessions"
+triggers:
+  - "login"
+  - "log in"
+  - "sign in"
+  - "password"
+  - "session"
+  - "logout"
+suggestions:
+  - id: login-1
+    group: same-bug
+    text: "Does the same failure happen on the sign-up and password-reset forms?"
+  - id: login-2
+    group: same-bug
+    text: "Does it happen with every kind of account, not only the one you used?"
+  - id: login-3
+    group: one-thing-different
+    text: "What happens with a wrong password, a wrong email, and both wrong together?"
+  - id: login-4
+    group: one-thing-different
+    text: "What happens with capital letters, trailing spaces, or a pasted password?"
+  - id: login-5
+    group: one-thing-different
+    text: "What happens if the account is locked, disabled, or not yet verified?"
+  - id: login-6
+    group: what-it-touches
+    text: "What happens to the session after login: how long does it last, and what does logout really clear?"
+  - id: login-7
+    group: what-it-touches
+    text: "Does the app take you back to the page you wanted before you logged in?"
+  - id: login-8
+    group: what-it-touches
+    text: "Do the error messages avoid telling a stranger whether an email has an account?"
+  - id: login-9
+    group: break-the-fix
+    text: "What happens if you press the back button after logging out?"
+  - id: login-10
+    group: break-the-fix
+    text: "What happens if you log in on two tabs or two devices at once?"
+  - id: login-11
+    group: break-the-fix
+    text: "What happens if the session expires while you are filling in a form?"
