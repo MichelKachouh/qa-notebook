@@ -1,0 +1,45 @@
+id: payments-checkout
+title: "Payments and checkout"
+triggers:
+  - "payment"
+  - "checkout"
+  - "cart"
+  - "order"
+  - "pay"
+  - "refund"
+  - "coupon"
+  - "discount"
+suggestions:
+  - id: payments-checkout-1
+    group: same-bug
+    text: "Does the same problem happen with every payment method?"
+  - id: payments-checkout-2
+    group: one-thing-different
+    text: "What happens with a coupon, an expired one, and two at once?"
+  - id: payments-checkout-3
+    group: one-thing-different
+    text: "What happens with a quantity of zero, one, and a very large number?"
+  - id: payments-checkout-4
+    group: one-thing-different
+    text: "What about different currencies, rounding, and prices with many decimals?"
+  - id: payments-checkout-5
+    group: one-thing-different
+    text: "What happens if the card is declined or needs extra confirmation?"
+  - id: payments-checkout-6
+    group: what-it-touches
+    text: "Do the cart, the receipt, the confirmation email, and the order history all show the same total?"
+  - id: payments-checkout-7
+    group: what-it-touches
+    text: "Do stock levels and reports change correctly after the order?"
+  - id: payments-checkout-8
+    group: what-it-touches
+    text: "What happens to the totals after a refund or a cancelled order?"
+  - id: payments-checkout-9
+    group: break-the-fix
+    text: "What happens if you press pay twice, or refresh on the payment page?"
+  - id: payments-checkout-10
+    group: break-the-fix
+    text: "What happens if the connection drops after paying but before the confirmation?"
+  - id: payments-checkout-11
+    group: break-the-fix
+    text: "What happens if the price changes while the item is in the cart?"
