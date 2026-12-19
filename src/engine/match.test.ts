@@ -69,3 +69,15 @@ describe('suggest', () => {
     expect(ids(result)).toContain('login')
   })
 })
+
+describe('suggest with forced topics', () => {
+  test('a forced topic appears even when the notes never mention it', () => {
+    const result = suggest('nothing relevant', topics, none, new Set(['login']))
+    expect(ids(result)).toEqual(['always', 'login'])
+  })
+
+  test('a topic that is both forced and triggered appears once', () => {
+    const result = suggest('login', topics, none, new Set(['login']))
+    expect(ids(result).filter((id) => id === 'login')).toHaveLength(1)
+  })
+})
