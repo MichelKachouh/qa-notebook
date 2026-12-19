@@ -53,6 +53,7 @@ describe('notes and suggestions', () => {
 
   test('whitespace-only notes do not crash and suggest nothing yet', async () => {
     render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
     await userEvent.type(notesBox(), '   ')
     expect(screen.getByText(/start typing/i)).toBeTruthy()
   })
@@ -106,8 +107,9 @@ describe('sessions and kits in the app', () => {
     expect(screen.getByRole('button', { name: /download the unreadable data/i })).toBeTruthy()
   })
 
-  test('nothing is suggested until you write something', () => {
+  test('nothing is suggested until you write something', async () => {
     render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
     expect(screen.queryAllByRole('button', { name: /^\+/ }).filter((b) => b.className.includes('pick'))).toHaveLength(0)
     expect(screen.getByText(/start typing/i)).toBeTruthy()
   })
@@ -121,6 +123,29 @@ describe('sessions and kits in the app', () => {
   test('a second new bug gets its own name', async () => {
     render(<App />)
     await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
+    await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
     expect(screen.getByRole('button', { name: /^new bug 2$/i })).toBeTruthy()
+  })
+
+  test('the first visit opens an example bug so you can see how it works', () => {
+    render(<App />)
+    expect((screen.getByLabelText(/what did you find/i) as HTMLTextAreaElement).value).toMatch(/discount is applied twice/i)
+    expect(screen.getByRole('button', { name: /^example: double discount$/i })).toBeTruthy()
+    expect(document.querySelectorAll('.pick').length).toBeGreaterThan(0)
+  })
+
+  test('each suggestion says why it matters', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
+    await userEvent.type(screen.getByLabelText(/what did you find/i), 'something broke')
+    expect(screen.getByText(/same mistake is often copied/i)).toBeTruthy()
+  })
+
+  test('every panel has a plain hint on what to do', async () => {
+    render(<App />)
+    expect(screen.getByText(/one tab per bug/i)).toBeTruthy()
+    expect(screen.getByText(/click a suggestion to add it to your plan/i)).toBeTruthy()
+    await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
+    expect(screen.getByText(/nothing in your plan yet/i)).toBeTruthy()
   })
 })

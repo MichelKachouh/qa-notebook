@@ -29,6 +29,12 @@ export function nextTitle(sessions: Session[]): string {
   return `New bug ${n}`
 }
 
+export const EXAMPLE_NOTES = 'The discount is applied twice when I split the bill at checkout.'
+
+export function createExample(): Session {
+  return { ...createSession('Example: double discount'), notes: EXAMPLE_NOTES }
+}
+
 export function exportSessions(sessions: Session[]): string {
   return JSON.stringify({ version: FORMAT_VERSION, sessions }, null, 2)
 }

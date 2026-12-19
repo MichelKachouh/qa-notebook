@@ -11,7 +11,7 @@ import type { Kit, Suggestion } from './content/schema'
 import { suggest } from './engine/match'
 import { downloadText } from './state/download'
 import { applyKit } from './state/kits'
-import { createSession, exportSessions, importSessions, mergeImported, nextTitle } from './state/sessions'
+import { createExample, createSession, exportSessions, importSessions, mergeImported, nextTitle } from './state/sessions'
 import { loadSessions, saveSessions } from './state/storage'
 import type { Session } from './state/types'
 
@@ -29,7 +29,7 @@ function hintAlreadyDismissed(): boolean {
 function initialState(): { sessions: Session[]; warning?: string; rescue?: string } {
   const loaded = loadSessions()
   return {
-    sessions: loaded.sessions.length ? loaded.sessions : [createSession('New bug')],
+    sessions: loaded.sessions.length ? loaded.sessions : [createExample()],
     warning: loaded.warning,
     rescue: loaded.rescue,
   }
@@ -117,8 +117,8 @@ export default function App() {
       {!hintGone && (
         <div className="hint-banner">
           <p>
-            <strong>First time here?</strong> Type what you found in your own words. Pick the suggestions that matter and
-            they become your plan. Then turn it all into a bug report.
+            <strong>First time here?</strong> This is an example so you can see how it works: ideas appear on the right, the ones
+            you pick become your plan, and the report writes itself. Press + New bug when you are ready.
           </p>
           <button type="button" className="small" onClick={dismissHint}>Got it</button>
         </div>
