@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { GROUPS, type Group, type Suggestion } from '../content/schema'
 import type { TopicSuggestions } from '../engine/match'
 
@@ -15,6 +16,24 @@ interface Props {
 }
 
 export function Suggestions({ matches, onChoose, onDismiss }: Props) {
+  const root = useRef<HTMLElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const focusIndex = useRef<number | null>(null)
+
+  // The clicked button disappears; keep keyboard focus on the next suggestion.
+  useEffect(() => {
+    if (focusIndex.current === null) return
+    const picks = root.current?.querySelectorAll<HTMLElement>('.pick')
+    const target = picks?.[Math.min(focusIndex.current, (picks?.length ?? 0) - 1)] ?? heading.current
+    focusIndex.current = null
+    target?.focus()
+  })
+
+  const remember = (button: HTMLElement) => {
+    const picks = [...(root.current?.querySelectorAll('.pick') ?? [])]
+    const own = button.matches('.pick') ? button : button.closest('li')?.querySelector('.pick')
+    focusIndex.current = own ? picks.indexOf(own) : 0
+  }
   const groups = GROUPS.map((group) => ({
     group,
     items: matches.flatMap((m) =>
@@ -23,8 +42,8 @@ export function Suggestions({ matches, onChoose, onDismiss }: Props) {
   })).filter((g) => g.items.length > 0)
 
   return (
-    <section className="panel suggestions" aria-label="Suggestions">
-      <h2>Have you checked&hellip;</h2>
+    <section ref={root} className="panel suggestions" aria-label="Suggestions">
+      <h2 ref={heading} tabIndex={-1}>Have you checked&hellip;</h2>
       {groups.length === 0 && <p className="hint">You have gone through every suggestion for now.</p>}
       {groups.map(({ group, items }) => (
         <div key={group} className="group">
@@ -32,7 +51,10 @@ export function Suggestions({ matches, onChoose, onDismiss }: Props) {
           <ul>
             {items.map(({ suggestion, topic }) => (
               <li key={suggestion.id}>
-                <button type="button" className="pick" onClick={() => onChoose(suggestion)}>
+                <button type="button" className="pick" onClick={(event) => {
+                    remember(event.currentTarget)
+                    onChoose(suggestion)
+                  }}>
                   <span className="plus" aria-hidden="true">+</span>
                   {!topic.always && <span className="tag">{topic.title}</span>}
                   {suggestion.text}
@@ -41,7 +63,10 @@ export function Suggestions({ matches, onChoose, onDismiss }: Props) {
                   type="button"
                   className="dismiss"
                   aria-label={`Dismiss: ${suggestion.text}`}
-                  onClick={() => onDismiss(suggestion)}
+                  onClick={(event) => {
+                    remember(event.currentTarget)
+                    onDismiss(suggestion)
+                  }}
                 >
                   &times;
                 </button>

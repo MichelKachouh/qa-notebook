@@ -15,6 +15,25 @@ const two: PlanItem[] = [
   { id: 'b', text: 'Check receipt', state: 'open' },
 ]
 
+describe('Plan accessibility', () => {
+  test('the Ruled out button name contains its visible text', () => {
+    render(<Harness initial={two} />)
+    expect(screen.getByRole('button', { name: /^ruled out: split in 3/i }).textContent).toMatch(/ruled out/i)
+  })
+
+  test('each text field has its own distinct accessible name', () => {
+    render(<Harness initial={two} />)
+    const names = screen.getAllByRole('textbox', { name: /^check \d/i }).map((e) => e.getAttribute('aria-label'))
+    expect(new Set(names).size).toBe(2)
+  })
+
+  test('after removing an item, focus moves to a remaining item, not the top of the page', async () => {
+    render(<Harness initial={two} />)
+    await userEvent.click(screen.getByRole('button', { name: /remove: split in 3/i }))
+    expect(document.activeElement).not.toBe(document.body)
+  })
+})
+
 describe('Plan', () => {
   test('shows an empty message when there are no items', () => {
     render(<Harness initial={[]} />)
@@ -30,7 +49,7 @@ describe('Plan', () => {
 
   test('ruling an item out toggles it and can be undone', async () => {
     render(<Harness initial={two} />)
-    const rule = screen.getByRole('button', { name: /rule out: split in 3/i })
+    const rule = screen.getByRole('button', { name: /ruled out: split in 3/i })
     await userEvent.click(rule)
     expect(rule.getAttribute('aria-pressed')).toBe('true')
     await userEvent.click(rule)
