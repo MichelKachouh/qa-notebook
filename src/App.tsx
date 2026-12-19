@@ -4,6 +4,7 @@ import { Notes } from './components/Notes'
 import { Plan } from './components/Plan'
 import { ReportEditor } from './components/ReportEditor'
 import { SessionList } from './components/SessionList'
+import { ThemeToggle } from './components/ThemeToggle'
 import { Suggestions } from './components/Suggestions'
 import { loadContent } from './content/load'
 import type { Kit, Suggestion } from './content/schema'
@@ -15,6 +16,15 @@ import { loadSessions, saveSessions } from './state/storage'
 import type { Session } from './state/types'
 
 const { topics, kits } = loadContent()
+const HINT_KEY = 'qa-notebook:hint-dismissed'
+
+function hintAlreadyDismissed(): boolean {
+  try {
+    return localStorage.getItem(HINT_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 function initialState(): { sessions: Session[]; warning?: string } {
   const loaded = loadSessions()
@@ -26,6 +36,7 @@ export default function App() {
   const [sessions, setSessions] = useState(initial.sessions)
   const [currentId, setCurrentId] = useState(initial.sessions[0].id)
   const [warning, setWarning] = useState(initial.warning)
+  const [hintGone, setHintGone] = useState(hintAlreadyDismissed)
 
   const current = sessions.find((s) => s.id === currentId) ?? sessions[0]
 
@@ -74,16 +85,38 @@ export default function App() {
     commit([...incoming, ...sessions.filter((s) => !incomingIds.has(s.id))])
   }
 
+  function dismissHint() {
+    setHintGone(true)
+    try {
+      localStorage.setItem(HINT_KEY, '1')
+    } catch {
+      // It will simply show again next time.
+    }
+  }
+
   function loadKit(kit: Kit) {
     update((s) => applyKit(s, kit))
   }
 
   return (
     <div className="app">
+      <a className="skip" href="#notes">Skip to notes</a>
       <header className="top">
-        <h1>QA Notebook</h1>
-        <p>Think out loud while you chase a bug. Nothing leaves your device.</p>
+        <div>
+          <h1>QA Notebook</h1>
+          <p>Think out loud while you chase a bug. Nothing leaves your device.</p>
+        </div>
+        <ThemeToggle />
       </header>
+      {!hintGone && (
+        <div className="hint-banner">
+          <p>
+            <strong>First time here?</strong> Type what you found in your own words. Pick the suggestions that matter and
+            they become your plan. Then turn it all into a bug report.
+          </p>
+          <button type="button" className="small" onClick={dismissHint}>Got it</button>
+        </div>
+      )}
       {warning && <p className="warning" role="alert">{warning}</p>}
       <div className="layout">
         <SessionList
@@ -96,15 +129,15 @@ export default function App() {
           onExport={() => downloadText(`qa-notebook-backup-${new Date().toISOString().slice(0, 10)}.json`, exportSessions(sessions))}
           onImport={importBackup}
         />
-        <div className="work">
-          <main className="columns">
+        <main className="work">
+          <div className="columns">
             <Notes value={current.notes} onChange={(notes) => update((s) => ({ ...s, notes }))} />
             <Suggestions matches={matches} onChoose={choose} onDismiss={dismiss} />
-          </main>
+          </div>
           <KitMenu kits={kits} onLoad={loadKit} />
           <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
           <ReportEditor session={current} onChange={(report) => update((s) => ({ ...s, report }))} />
-        </div>
+        </main>
       </div>
     </div>
   )
