@@ -1,0 +1,40 @@
+id: permissions
+title: "Permissions and roles"
+triggers:
+  - "permission"
+  - "role"
+  - "admin"
+  - "access"
+  - "forbidden"
+  - "authorization"
+suggestions:
+  - id: permissions-1
+    group: same-bug
+    text: "Does the same rule apply on every screen and button that does the same action?"
+  - id: permissions-2
+    group: one-thing-different
+    text: "What happens for each role: viewer, editor, admin, and a user with no role?"
+  - id: permissions-3
+    group: one-thing-different
+    text: "What happens if a user has two roles that disagree?"
+  - id: permissions-4
+    group: one-thing-different
+    text: "What does a user see if they open a link to something they may not access?"
+  - id: permissions-5
+    group: what-it-touches
+    text: "Does the server refuse the action too, or only the hidden button?"
+  - id: permissions-6
+    group: what-it-touches
+    text: "Do exports, reports, and search results respect the same limits?"
+  - id: permissions-7
+    group: what-it-touches
+    text: "Is the action written to a log with the right user name?"
+  - id: permissions-8
+    group: break-the-fix
+    text: "What happens if a role is removed while the user is logged in?"
+  - id: permissions-9
+    group: break-the-fix
+    text: "What happens if you edit the link or the id in the address bar?"
+  - id: permissions-10
+    group: break-the-fix
+    text: "After a role change, does an old session keep the old rights?"
