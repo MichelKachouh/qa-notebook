@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { KitMenu } from './components/KitMenu'
 import { Notes } from './components/Notes'
 import { Plan } from './components/Plan'
+import { ReportEditor } from './components/ReportEditor'
 import { SessionList } from './components/SessionList'
 import { Suggestions } from './components/Suggestions'
 import { loadContent } from './content/load'
@@ -102,6 +103,7 @@ export default function App() {
           </main>
           <KitMenu kits={kits} onLoad={loadKit} />
           <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
+          <ReportEditor session={current} onChange={(report) => update((s) => ({ ...s, report }))} />
         </div>
       </div>
     </div>
