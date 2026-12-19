@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, test } from 'vitest'
 import App from './App'
+import { STORAGE_KEY } from './state/storage'
 
 const notesBox = () => screen.getByLabelText(/what did you find/i)
 
@@ -49,5 +50,29 @@ describe('notes and suggestions', () => {
     render(<App />)
     await userEvent.type(notesBox(), '   ')
     expect(screen.getByText(/does the same bug happen on the other screens/i)).toBeTruthy()
+  })
+})
+
+describe('sessions and kits in the app', () => {
+  test('a storage warning from unreadable saved data is shown', () => {
+    localStorage.setItem(STORAGE_KEY, '{broken')
+    render(<App />)
+    expect(screen.getByRole('alert').textContent).toMatch(/could not be read/i)
+  })
+
+  test('loading a starter kit fills the plan and adds that topic suggestions', async () => {
+    render(<App />)
+    await userEvent.selectOptions(screen.getByLabelText(/starter kit/i), 'login-flow')
+    await userEvent.click(screen.getByRole('button', { name: /load kit/i }))
+    expect(screen.getByDisplayValue(/what happens with a wrong password, a wrong email, and an empty form/i)).toBeTruthy()
+    expect(screen.getByText(/does logout really end the session|wrong password, a wrong email, and both wrong together/i)).toBeTruthy()
+  })
+
+  test('a new bug starts with empty notes and keeps the old one in the list', async () => {
+    render(<App />)
+    await userEvent.type(screen.getByLabelText(/what did you find/i), 'first bug')
+    await userEvent.click(screen.getByRole('button', { name: /^\+ new bug/i }))
+    expect((screen.getByLabelText(/what did you find/i) as HTMLTextAreaElement).value).toBe('')
+    expect(screen.getAllByRole('button', { name: /new bug/i }).length).toBeGreaterThanOrEqual(2)
   })
 })
