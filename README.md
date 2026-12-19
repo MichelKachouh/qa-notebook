@@ -20,6 +20,14 @@ When you are deep in one bug it is easy to forget to check something connected t
 - **Private.** No account, no server, no tracking. Everything stays in your browser and nothing leaves your device. See [PRIVACY.md](PRIVACY.md).
 - **Yours to extend.** Suggestions live in plain text files. Adding a topic is one small pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Downloadable tools
+Small tools for QA engineers, free to use on their own. Download them from the [Releases page](https://github.com/MichelKachouh/qa-notebook/releases).
+- **Templates pack** (`qa-templates.zip`): a test case sheet and a release checklist as Markdown and CSV.
+- **Test data generator** (`qa-testdata.zip`): one Python file that makes names, emails, dates, special characters and edge-case numbers on your own computer.
+- **Bug Capture browser extension** (`qa-extension.zip`): puts the page, browser details and console errors into a bug report draft. Only two permissions, nothing sent anywhere.
+
+Each tool has its own README inside `tools/`.
+
 ## Run it locally
 ```
 npm install
