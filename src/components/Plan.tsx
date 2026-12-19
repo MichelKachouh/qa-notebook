@@ -34,7 +34,10 @@ export function Plan({ items, onChange }: Props) {
   return (
     <section ref={root} className="panel plan" aria-label="My plan">
       <h2>My plan</h2>
-      {items.length === 0 && <p className="hint">Pick suggestions to build your plan, or add your own below.</p>}
+      {items.length === 0 && <p className="hint">Nothing in your plan yet. Pick a suggestion on the right, or type your own check below.</p>}
+      {items.length > 0 && (
+        <p className="hint">Tick each check when you have done it. Mark the ones you ruled out, so they appear in your report.</p>
+      )}
       <ul>
         {items.map((item, index) => (
           <li key={item.id} className={`plan-item ${item.state}`}>

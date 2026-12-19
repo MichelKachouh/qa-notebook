@@ -43,6 +43,7 @@ export function SessionList({ sessions, currentId, onSelect, onCreate, onRename,
         </div>
       </div>
       {error && <p className="warning" role="alert">{error}</p>}
+      <p className="hint">One tab per bug. Everything is saved in this browser only, so use Export backup to keep a copy.</p>
       <div className="tabs">
       <ul>
         {sessions.map((s) => (
