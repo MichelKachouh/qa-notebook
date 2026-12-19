@@ -15,6 +15,7 @@ export function createSession(title: string): Session {
     notes: '',
     plan: [],
     hidden: [],
+    topics: [],
     report: '',
     updatedAt: Date.now(),
   }

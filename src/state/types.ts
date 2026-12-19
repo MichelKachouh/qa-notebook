@@ -12,6 +12,7 @@ export const sessionSchema = z.object({
   notes: z.string(),
   plan: z.array(planItemSchema),
   hidden: z.array(z.string()),
+  topics: z.array(z.string()).default([]),
   report: z.string(),
   updatedAt: z.number(),
 })
