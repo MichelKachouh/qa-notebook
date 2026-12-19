@@ -25,6 +25,12 @@ describe('notes and suggestions', () => {
     expect(screen.queryByRole('button', { name: text })).toBeNull()
   })
 
+  test('a chosen suggestion lands in the plan', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('button', { name: /^does the same bug happen on the other screens/i }))
+    expect(screen.getByDisplayValue(/does the same bug happen on the other screens/i)).toBeTruthy()
+  })
+
   test('dismissing a suggestion hides it', async () => {
     render(<App />)
     const text = /^does the same bug happen on the other screens/i

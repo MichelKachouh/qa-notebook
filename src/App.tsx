@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Notes } from './components/Notes'
+import { Plan } from './components/Plan'
 import { Suggestions } from './components/Suggestions'
 import { loadContent } from './content/load'
 import type { Suggestion } from './content/schema'
@@ -56,6 +57,7 @@ export default function App() {
         <Notes value={current.notes} onChange={(notes) => update((s) => ({ ...s, notes }))} />
         <Suggestions matches={matches} onChoose={choose} onDismiss={dismiss} />
       </main>
+      <Plan items={current.plan} onChange={(plan) => update((s) => ({ ...s, plan }))} />
     </div>
   )
 }
