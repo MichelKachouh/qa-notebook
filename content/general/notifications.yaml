@@ -1,0 +1,41 @@
+id: notifications
+title: "Notifications and email"
+triggers:
+  - "notification"
+  - "email"
+  - "notify"
+  - "alert"
+  - "reminder"
+  - "message"
+  - "sms"
+suggestions:
+  - id: notifications-1
+    group: same-bug
+    text: "Does every event that should send a message really send one?"
+  - id: notifications-2
+    group: one-thing-different
+    text: "What happens with a very long name, special characters, or a right-to-left language in the message?"
+  - id: notifications-3
+    group: one-thing-different
+    text: "What does the message look like in different email apps and on a phone?"
+  - id: notifications-4
+    group: one-thing-different
+    text: "What happens if the user turned notifications off, or has no email at all?"
+  - id: notifications-5
+    group: what-it-touches
+    text: "Are the links in the message correct, and do they work after login?"
+  - id: notifications-6
+    group: what-it-touches
+    text: "Is the time shown in the right time zone?"
+  - id: notifications-7
+    group: what-it-touches
+    text: "Do the numbers in the message match what the screen shows?"
+  - id: notifications-8
+    group: break-the-fix
+    text: "What happens if the same event happens many times in a minute: is there a flood of messages?"
+  - id: notifications-9
+    group: break-the-fix
+    text: "What happens if the action is undone: does a correction message go out?"
+  - id: notifications-10
+    group: break-the-fix
+    text: "What happens if sending fails: is it retried, and could it be sent twice?"

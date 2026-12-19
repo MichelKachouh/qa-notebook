@@ -1,0 +1,42 @@
+id: search
+title: "Search, filters and sorting"
+triggers:
+  - "search"
+  - "filter"
+  - "sort"
+  - "query"
+  - "results"
+suggestions:
+  - id: search-1
+    group: same-bug
+    text: "Does the same search behave the same from every place that has a search box?"
+  - id: search-2
+    group: one-thing-different
+    text: "What happens with no results, one result, and thousands of results?"
+  - id: search-3
+    group: one-thing-different
+    text: "What happens with capital letters, accents, extra spaces, and special characters like quotes or percent signs?"
+  - id: search-4
+    group: one-thing-different
+    text: "What happens if you combine two filters, or three?"
+  - id: search-5
+    group: one-thing-different
+    text: "What happens with a very long query?"
+  - id: search-6
+    group: what-it-touches
+    text: "Do the result counts match the real number of items?"
+  - id: search-7
+    group: what-it-touches
+    text: "Does sorting stay correct after you change a filter or go to the next page?"
+  - id: search-8
+    group: what-it-touches
+    text: "Does the search or filter survive a refresh and show up in the link?"
+  - id: search-9
+    group: break-the-fix
+    text: "What happens if you type fast and the older results arrive last?"
+  - id: search-10
+    group: break-the-fix
+    text: "What happens if an item changes or is deleted while it is in the results?"
+  - id: search-11
+    group: break-the-fix
+    text: "What happens if you clear the search box in the middle of a load?"

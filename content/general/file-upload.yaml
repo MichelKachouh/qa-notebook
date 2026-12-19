@@ -1,0 +1,39 @@
+id: file-upload
+title: "File upload"
+triggers:
+  - "upload"
+  - "attachment"
+  - "file"
+  - "image"
+  - "import"
+suggestions:
+  - id: file-upload-1
+    group: same-bug
+    text: "Does every place that accepts files apply the same rules?"
+  - id: file-upload-2
+    group: one-thing-different
+    text: "What happens with an empty file, a huge file, and a file exactly at the size limit?"
+  - id: file-upload-3
+    group: one-thing-different
+    text: "What happens with the wrong type, or a wrong extension, such as an image renamed to .pdf?"
+  - id: file-upload-4
+    group: one-thing-different
+    text: "What happens with odd names: very long, with spaces or accents, or the same name twice?"
+  - id: file-upload-5
+    group: what-it-touches
+    text: "Where does the file show up afterwards, and do the preview, download, and size match the original?"
+  - id: file-upload-6
+    group: what-it-touches
+    text: "What happens to the file when the item it belongs to is deleted?"
+  - id: file-upload-7
+    group: what-it-touches
+    text: "Can someone who should not see the file open it with the direct link?"
+  - id: file-upload-8
+    group: break-the-fix
+    text: "What happens if you cancel in the middle of an upload?"
+  - id: file-upload-9
+    group: break-the-fix
+    text: "What happens if the connection drops at 90 percent?"
+  - id: file-upload-10
+    group: break-the-fix
+    text: "What happens if you upload several files and one of them fails?"
